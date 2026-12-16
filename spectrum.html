@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correlators of the 3d Ising CFT</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/plotly-4.1.1.min.js"></script><link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}]})"></script>
+</head><body data-site-page="spectrum">
+<nav class="top"><a class="brand" href="index.html" data-nav="index">3d Ising four-point functions</a>
+<span class="links"><a href="index.html" data-nav="index">About the correlators</a><a href="plot.html" data-nav="plot">Correlator plots</a><a href="spectrum.html" data-nav="spectrum">Spectrum explorer</a></span></nav>
+<nav class="sub" id="specViews" aria-label="Spectrum views"><a href="spectrum.html" data-view="plot" class="current">Twist-spin plots</a><a href="spectrum.html#v=table" data-view="table">Operator tables</a></nav>
+<main class="wide">
+<section class="panel corrpanel specpanel" aria-label="What to plot">
+<div class="pick"><span class="tl">Sector</span>
+<div class="grid2" id="sectorSeg" role="group" aria-label="Sector: parity and ℤ₂ charge">
+<button type="button" data-v="PeZe">parity-even ℤ₂-even</button><button type="button" data-v="PeZo">parity-even ℤ₂-odd</button>
+<button type="button" data-v="PoZe">parity-odd ℤ₂-even</button><button type="button" data-v="PoZo">parity-odd ℤ₂-odd</button>
+</div></div>
+<div class="pick" id="spinNavPick" hidden><span class="tl">Spin</span>
+<div class="spinnav" id="spinNav" role="group" aria-label="Spin"><button type="button" data-step="-1" title="Previous spin with entries">‹</button><label>ℓ =<input type="number" id="spinIn" min="0" step="1" value="0" aria-label="Spin"></label><button type="button" data-step="1" title="Next spin with entries">›</button></div></div>
+<div class="pick" id="spinSegPick"><span class="tl">Spin</span>
+<div class="seg" id="spinSeg" role="group" aria-label="Spin parity">
+<button type="button" data-v="even">even</button><button type="button" data-v="all">all</button><button type="button" data-v="odd">odd</button>
+</div></div>
+<div class="pick"><span class="tl">Dataset</span>
+<div class="seg" id="datasetSeg" role="group" aria-label="Dataset">
+<button type="button" data-v="22c">n<sub>max</sub> = 22, conservative</button>
+<button type="button" data-v="26c">n<sub>max</sub> = 26, conservative</button>
+<button type="button" data-v="26a">n<sub>max</sub> = 26, aggressive</button>
+</div></div>
+</section>
+<div class="specrow">
+<section class="panel sidepanel" aria-label="Operator details">
+<div class="toolbar"><span class="tool"><span class="tl">Operator</span></span>
+<span class="tool right"><button type="button" id="opClear" class="tbtn" hidden title="Clear the selection">Clear</button></span></div>
+<div class="opbody" id="opInfo"><p class="ophint">Click on an operator to see details.</p></div>
+<div class="opsamples" id="opSamplesWrap" hidden><div id="opSamples"></div></div>
+</section>
+<section class="panel plotpanel" aria-label="Twist against spin">
+<div class="toolbar" role="toolbar" aria-label="Plot settings">
+<span class="tool"><span class="tl">Show</span><span class="tseg" id="modeSeg"><button type="button" data-v="clusters">Clusters</button><button type="button" data-v="raw">Raw states</button></span></span>
+<span class="tool right" id="specCount"></span>
+</div>
+<div class="plotwrap" id="plotWrap"><div id="twist"></div><div id="specStatus" class="status"></div></div>
+<div class="tablewrap" id="tableWrap" hidden><table class="spectab" id="specTable"></table><p class="tablemsg" id="tableMsg"></p></div>
+<details class="about" id="aboutTable" hidden><summary>About this table</summary>
+<dl class="aboutlist">
+<dt>Rows</dt><dd>The operators of the sector at the spin chosen, sorted by Δ: the same clusters as in the twist-spin plot
+(states identified as one operator across the solutions of the dataset, with spread in τ below 0.03), and the identity,
+σ, ε and T where they belong. Most clusters have no name.</dd>
+<dt>Values</dt><dd>Means over the solutions in which the operator is found; (…) is their standard deviation, in the last
+digits shown. "Found in": how many of the dataset's solutions have it. OPE coefficients: the components of the operator's
+coefficient vector, signs aligned as in the operator panel (see "Operator details" under the twist-spin plot).</dd>
+<dt>Raw states</dt><dd>All states of one sample's extremal spectrum in the sector at the spin chosen, with Δ and OPE
+coefficients as stored (the sign of each vector is that of its own solution). "Operator" names the cluster the state
+belongs to, if that cluster has a name. Choose the sample on the right, by its button or its point in the
+island.</dd>
+<dt>Spin</dt><dd>‹ and › go to the previous or next spin that has entries; a spin can also be typed in.</dd>
+</dl>
+</details>
+<details class="about" id="aboutPlot"><summary>About this plot</summary>
+<dl class="aboutlist">
+<dt>Points</dt><dd>Each point is one operator: a cluster of states, at most one from each solution of the dataset, identified
+as the same operator across the solutions. Its twist τ = Δ − ℓ is the mean over the cluster; only clusters whose spread
+in τ is below 0.03 are drawn. The identity, σ, ε and T are drawn in the same style (σ and ε are inputs of the bootstrap,
+at the dataset's mean dimensions).</dd>
+<dt>Raw states</dt><dd>Every state of the extremal spectra of the samples shown, before any identification across
+samples, including those assigned to no operator. Each is drawn with opacity 1/(number of samples shown), so a twist
+where every sample has a state is fully saturated. Clicking a state shows its own Δ and OPE coefficients, as stored.</dd>
+<dt>Samples</dt><dd>Each sample is one extremal spectrum, computed at a point (Δσ, Δε) of the bootstrap island by
+maximizing (▲) or minimizing (▼) the central charge C<sub>T</sub> along the OPE direction allowed there (equivalently,
+the lower or upper bound on the norm |λ|² of the external OPE coefficients, which determines C<sub>T</sub>). The small
+plot under the sample buttons shows the samples of the dataset at their points, in the affine coordinates (x, y) of
+[<a class="cite" href="index.html#ref-chang">2</a>], in which the island is roughly round; ▲ is drawn just above and ▼ just below
+the point. The shaded region is the island estimate: for n<sub>max</sub> = 22, the conservative island at
+n<sub>max</sub> = 22; for both n<sub>max</sub> = 26 datasets, the aggressive island at n<sub>max</sub> = 26 (the
+conservative n<sub>max</sub> = 26 spectra were computed at points of that island). Click a point to switch its sample on
+or off. The sample buttons carry the same triangles as subscripts.</dd>
+<dt>Dotted lines</dt><dd>The twists where mean-field double-twist families accumulate at large spin,
+[𝒪₁𝒪₂]<sub>n</sub>: τ = τ₁ + τ₂ + 2n, with the dataset's mean Δσ and Δε.</dd>
+<dt>Datasets</dt><dd>Extremal solutions of the σ, ε, T bootstrap [<a class="cite" href="index.html#ref-new">1</a>] at derivative order n<sub>max</sub>; "conservative" solutions
+assume fewer than ten gaps in the spectrum, "aggressive" ones more. <span id="specDims"></span></dd>
+<dt>Operator details</dt><dd>Values are means over the solutions in which the operator is found; (…) is their standard
+deviation, in the last digits shown. OPE coefficients are the components of the operator's coefficient vector, normalized as
+in [<a class="cite" href="index.html#ref-chang">2</a>], with the unit-normalized stress tensor. Each solution fixes this vector only up to an overall sign; the signs are aligned
+across solutions, with λ<sub>σσ𝒪</sub> > 0 (λ<sub>σε𝒪</sub> > 0 in the parity-even ℤ₂-odd sector), otherwise the largest
+component positive. σ and ε are inputs of the bootstrap: each solution has its own Δσ, Δε and external OPE
+coefficients.</dd>
+<dt>View</dt><dd>The initial range runs from the lowest point to the highest one above spin 10; operators of high twist at
+low spin lie above it. Drag to zoom, double-click to return. Click an operator for its details.</dd>
+</dl>
+</details></section>
+<section class="panel sidepanel samplespanel" id="samplePanel" aria-label="Samples shown" hidden>
+<div class="toolbar"><span class="tool"><span class="tl">Samples</span></span></div>
+<div class="sampbody">
+<div class="sampbtns"><button type="button" class="tbtn" id="sampAll">All samples</button><button type="button" class="tbtn" id="sampNone">None</button></div>
+<div class="chips" id="sampChips"></div>
+<div class="islandwrap" hidden><div class="tl islandlabel">Island</div><div id="islandPlot"></div>
+<p class="islandnote">▲ = upper bound on C<sub>T</sub><br>▼ = lower bound on C<sub>T</sub></p></div>
+</div></section>
+</div>
+</main>
+
+<script src="assets/site.js"></script><script src="assets/spectrum.js"></script>
+</body></html>

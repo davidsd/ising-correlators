@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correlators of the 3d Ising CFT</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/plotly-4.1.1.min.js"></script>
+</head><body data-site-page="plot">
+<nav class="top"><a class="brand" href="index.html" data-nav="index">3d Ising four-point functions</a>
+<span class="links"><a href="index.html" data-nav="index">About the correlators</a><a href="plot.html" data-nav="plot">Correlator plots</a><a href="spectrum.html" data-nav="spectrum">Spectrum explorer</a></span></nav>
+<main>
+<section class="panel corrpanel" aria-label="Correlator">
+<div class="slots" id="slots" role="group" aria-label="The correlator: an operator at each of the four points"></div>
+</section>
+<section class="panel plotpanel" id="surfacePanel" aria-label="Four-point surface">
+<div class="toolbar" role="toolbar" aria-label="Plot settings">
+<span class="tool"><span class="tl">Plane</span><span class="tseg" id="planeSeg"><button type="button" data-v="0">Euclidean</button><button type="button" data-v="1" title="z = ∞ on the rim">Compactified</button></span></span>
+<span class="tool" id="partsCtl"><span class="tl">Show</span><span class="tseg" id="parts"></span></span>
+<span class="tool right"><button type="button" id="pin" class="tbtn" title="Keep this surface on the plot while you choose another">+ Keep on plot</button></span>
+</div>
+<div class="plotwrap"><div id="surface"></div><div id="legend" class="legend" hidden></div><div id="zlabel" class="zlabel" hidden></div><svg id="zpinsvg" class="zpinsvg" style="display:none"><line stroke="#2c4440" stroke-width="1.1" stroke-dasharray="1.5 2.5" stroke-linecap="round"/><circle r="4" fill="#182d31"/></svg><div id="status"></div></div>
+<details class="about"><summary>About this surface</summary>
+<dl class="aboutlist" id="about"></dl>
+</details></section>
+</main>
+
+<script src="assets/site.js"></script><script src="assets/viewer.js"></script>
+</body></html>
