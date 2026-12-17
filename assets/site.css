@@ -1,0 +1,137 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#182d31;font:16px/1.5 Inter,Arial,sans-serif}
+nav.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 24px;padding:10px clamp(14px,4vw,54px);background:#1d3b3f;color:#eef}
+nav.top a{color:#eef;text-decoration:none} nav.top a:hover{text-decoration:underline} nav.top .brand{font:20px Georgia,serif}
+nav.top .links a{margin-left:22px} nav.top a.current{border-bottom:2px solid #9fd3c7}
+main{max-width:1160px;margin:auto;padding:22px clamp(14px,4vw,54px)}
+main.prose{max-width:860px}
+h1{font:normal clamp(28px,4vw,46px)/1.15 Georgia,serif;margin:4px 0 16px}
+h2{font:normal 26px/1.25 Georgia,serif;margin:34px 0 8px} h3{font-size:17px;margin:22px 0 4px}
+a{color:#1f6a64}
+.lede{font-size:18px}
+table{border-collapse:collapse;margin:10px 0;font-size:15px} th,td{border-bottom:1px solid #cfd8d2;padding:5px 10px;text-align:left;vertical-align:top}
+th{background:#e9eee9}
+.note{background:#fff8e6;border-left:4px solid #d9a521;padding:8px 12px}
+code,.math{font-family:"STIX Two Math","Cambria Math",Georgia,serif}
+/* landing page: citations and references */
+a.cite{position:relative;text-decoration:none}
+a.cite .tip{display:none;position:absolute;left:50%;bottom:1.7em;transform:translateX(-50%);width:max-content;max-width:min(440px,80vw);background:#fff;color:#182d31;border:1px solid #cfd8d2;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.15);padding:6px 10px;font-size:14px;line-height:1.4;text-align:left;z-index:10}
+a.cite:hover .tip,a.cite:focus .tip{display:block}
+ol.refs{list-style:none;padding-left:0;counter-reset:ref;font-size:15px}
+ol.refs li{counter-increment:ref;position:relative;padding-left:2.6em;margin:4px 0}
+ol.refs li::before{content:"[" counter(ref) "]";position:absolute;left:0}
+ol.refs code,a.cite .tip code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+/* plot page */
+#surface{height:clamp(400px,58vh,640px)}
+section.panel{background:white;border-bottom:1px solid #bdc8bf;padding:10px;margin-top:10px}
+#status{color:#7a5b16;min-height:1.4em}
+table.accuracy td:first-child{white-space:nowrap;font-weight:600} table.accuracy td:first-child .plain{font-weight:normal}
+/* the correlator with its pickers */
+.slots{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.slots .br{font:300 64px/1 "STIX Two Math","Cambria Math","Latin Modern Math",Georgia,serif;color:#3d5450;padding:0 2px}
+.slots .eq0{font:34px "STIX Two Math","Cambria Math","Latin Modern Math",Georgia,serif;color:#b33c3c;margin-left:8px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;width:168px;flex:none}
+.sym{font:36px/1.15 "STIX Two Math","Cambria Math","Latin Modern Math",Georgia,serif;color:#182d31;white-space:nowrap}
+.sym sub{font-size:55%;vertical-align:-.35em;margin-left:1px}
+.seg{display:flex;align-items:center;flex-wrap:nowrap;min-height:26px}
+[hidden]{display:none!important}
+.seg button{font:14px Inter,Arial,sans-serif;min-width:2em;padding:2px 6px;border:1px solid #9fb2ab;background:white;color:inherit;cursor:pointer;margin-left:-1px}
+.seg button:first-child{border-radius:3px 0 0 3px;margin-left:0} .seg button:last-child{border-radius:0 3px 3px 0}
+.seg button[aria-pressed=true]{background:#216d68;color:white;border-color:#216d68}
+.seg button.zero{color:#b3bdb9;background:#f7f7f3;border-style:dashed;border-color:#b9c5c0}
+/* plot panel with its own toolbar */
+.plotpanel{padding:0;border:1px solid #c9d4cd;border-radius:6px;overflow:hidden;margin-top:14px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;padding:7px 12px;background:#eef2ef;border-bottom:1px solid #d3ddd7;font-size:14px}
+.tool{display:inline-flex;align-items:center;gap:7px} .tool.right{margin-left:auto}
+.tl{color:#58706a;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tseg{display:inline-flex}
+.tseg button{font:13px Inter,Arial,sans-serif;padding:3px 10px;border:1px solid #a9bab4;background:white;color:inherit;cursor:pointer;margin-left:-1px}
+.tseg button:first-child{border-radius:3px 0 0 3px;margin-left:0} .tseg button:last-child{border-radius:0 3px 3px 0}
+.tseg button[aria-pressed=true]{background:#216d68;color:white;border-color:#216d68}
+.tbtn{font:13px Inter,Arial,sans-serif;padding:3px 10px;border:1px solid #a9bab4;background:white;border-radius:3px;cursor:pointer;color:#216d68}
+.tbtn:hover{background:#e3ece7}
+details.about{margin:2px 12px 12px;font-size:14px} details.about summary{cursor:pointer;color:#58706a}
+.plotwrap{position:relative}
+.plotwrap #status{position:absolute;bottom:8px;left:14px;font-size:13px;color:#7a5b16;pointer-events:none;min-height:0}
+.slots .eq0.off{visibility:hidden}
+.tseg button:disabled{color:#b8c2be;background:#f7f7f3;cursor:default}
+.seg button:disabled{color:#b8c2be;background:#f7f7f3;cursor:default}
+.corrpanel{border:1px solid #c9d4cd;border-radius:6px;padding:10px 12px;margin-top:6px;background:white}
+.corrpanel .slots{justify-content:center;margin:0}
+.plotwrap .legend{position:absolute;top:10px;left:14px;background:rgba(255,255,255,.88);border:1px solid #dfe6e2;border-radius:4px;padding:4px 8px;font-size:13.5px;z-index:4}
+.legend .lg{display:flex;align-items:center;gap:7px;line-height:1.7}
+.legend .sw{width:11px;height:11px;border-radius:2px;flex:none}
+.legend button{border:0;background:none;cursor:pointer;color:#58706a;font-size:15px;padding:0 2px}
+.legend button:hover{color:#b33c3c}
+.slots .closebr{position:relative}
+.slots .closebr .eq0{position:absolute;left:100%;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:34px;margin-left:10px}
+.aboutlist{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:8px 0 4px;font-size:14.5px;max-width:95ch}
+.aboutlist dt{font-weight:600;color:#3d5450} .aboutlist dd{margin:0}
+.plotwrap .zlabel{position:absolute;transform:translate(-50%,-100%);margin-top:-8px;pointer-events:none;font:17px "STIX Two Math","Cambria Math","Latin Modern Math",Georgia,serif;color:#182d31;white-space:nowrap;z-index:3}
+.plotwrap .zpinsvg{position:absolute;left:0;top:0;pointer-events:none;z-index:2}
+.sym{height:46px;display:flex;align-items:center}
+.tbtn:disabled{color:#b8c2be;cursor:default;background:#f7f7f3}
+/* spectrum explorer: second strip of links, the selectors, the plot */
+nav.sub{display:flex;flex-wrap:wrap;gap:4px 22px;padding:6px clamp(14px,4vw,54px);background:#e3ebe6;border-bottom:1px solid #c9d4cd;font-size:15px}
+nav.sub a{color:#1d3b3f;text-decoration:none} nav.sub a:hover{text-decoration:underline} nav.sub a.current{border-bottom:2px solid #216d68}
+.specpanel{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 44px}
+.pick{display:flex;flex-direction:column;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,max-content)}
+.grid2 button{font:14px Inter,Arial,sans-serif;padding:3px 10px;border:1px solid #9fb2ab;background:white;color:inherit;cursor:pointer;margin:0 0 -1px -1px}
+.grid2 button:nth-child(odd){margin-left:0} .grid2 button:nth-child(1){border-radius:3px 0 0 0} .grid2 button:nth-child(2){border-radius:0 3px 0 0}
+.grid2 button:nth-child(3){border-radius:0 0 0 3px} .grid2 button:nth-child(4){border-radius:0 0 3px 0}
+.grid2 button[aria-pressed=true],.specpanel .seg button[aria-pressed=true]{background:#216d68;color:white;border-color:#216d68;position:relative;z-index:1}
+.specpanel .seg button{padding:3px 10px}
+#twist{height:clamp(420px,62vh,660px)}
+.plotwrap .status{position:absolute;bottom:8px;left:14px;font-size:13px;color:#7a5b16;pointer-events:none}
+#specCount{color:#58706a;font-size:13px;font-variant-numeric:tabular-nums}
+#specCount .pad{display:inline-block;text-align:right}
+/* spectrum explorer: the operator panel beside the plot */
+main.wide{max-width:1480px}
+.specrow{display:grid;grid-template-columns:minmax(240px,296px) minmax(0,1fr);gap:0 14px;align-items:stretch;position:relative}
+.specrow>.panel{margin-top:14px}
+.sidepanel{padding:0;border:1px solid #c9d4cd;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.opbody{padding:12px 14px 6px;font-size:14px;flex:1}
+.ophint{color:#7d918b;text-align:center;margin:38% 0 0}
+.opname{font:18px/1.2 Georgia,serif;margin:0 0 8px;height:2.7em;overflow:hidden;display:flex;align-items:center}  /* fixed: names differ in height */
+.oplist{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0 0 12px}
+.oplist dt{color:#58706a;font-weight:600} .oplist dd{margin:0;font-variant-numeric:tabular-nums}
+.opsub{display:block;margin:4px 0 2px}
+table.opes{width:100%;margin:2px 0 8px;font-size:13.5px} table.opes th{background:none;color:#58706a;font-weight:600;font-size:12px;padding:3px 6px}
+table.opes td{padding:3px 6px} table.opes td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.opnote{color:#7d918b;font-size:12.5px;margin:6px 0 0}
+.opsamples{border-top:1px solid #d3ddd7;padding:4px 4px 2px}
+#opSamples{height:200px}
+@media (max-width:900px){.specrow{grid-template-columns:1fr} .samplespanel{position:static;contain:none}}
+/* spectrum explorer: the raw view's samples, beside the plot */
+/* the raw view's samples: in the page margin right of the plot panel, so the plot keeps the cluster view's size; where the
+   margin is too narrow, a column of their own (always reserved, so the plot still keeps one size in both views) */
+.samplespanel{position:absolute;left:calc(100% + 14px);top:0;bottom:0;width:214px}
+@media (max-width:1889px){.specrow{grid-template-columns:minmax(240px,296px) minmax(0,1fr) 214px}
+  .samplespanel{position:static;width:auto;contain:size}}  /* contain: its contents do not set the row's height */
+.sampbody{flex:1;min-height:0;overflow-y:auto;padding:8px 12px 10px}
+.sampbtns{display:flex;gap:5px;margin:2px 0 8px} .sampbtns .tbtn{padding:2px 7px;font-size:12px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.chips button{font:12px Inter,Arial,sans-serif;padding:2px 0;border:1px solid #a9bab4;background:white;color:inherit;border-radius:3px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#216d68;color:white;border-color:#216d68}
+.islandlabel{display:block;margin:14px 0 2px} #islandPlot{height:176px}
+.islandnote{font-size:12px;line-height:1.4;color:#58706a;margin:4px 0 0}
+.chips sub{font-size:9px;line-height:0;margin-left:1px}
+/* spectrum explorer: the tables, and their spin navigator */
+.spinnav{display:inline-flex;align-items:stretch;min-height:28px}
+.spinnav button{font:16px/1 Inter,Arial,sans-serif;width:2em;padding:0;border:1px solid #9fb2ab;background:white;color:inherit;cursor:pointer}
+.spinnav button:first-child{border-radius:3px 0 0 3px} .spinnav button:last-child{border-radius:0 3px 3px 0}
+.spinnav button:disabled{color:#b8c2be;background:#f7f7f3;cursor:default}
+.spinnav label{display:flex;align-items:center;gap:5px;padding:0 2px 0 9px;border-top:1px solid #9fb2ab;border-bottom:1px solid #9fb2ab;font:14px Inter,Arial,sans-serif}
+.spinnav input{width:3em;font:inherit;border:0;padding:2px 0;background:none;color:inherit;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.spinnav input::-webkit-inner-spin-button,.spinnav input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.tablewrap{height:clamp(420px,62vh,660px);overflow:auto}
+table.spectab{width:100%;table-layout:fixed;margin:0;font-size:13.5px}
+.spectab th{position:sticky;top:0;z-index:1;background:#f4f7f5;color:#58706a;font-weight:600;font-size:12.5px;white-space:nowrap;border-bottom:0;box-shadow:inset 0 -1px #cfd8d2}
+.spectab td{padding:4px 10px;white-space:nowrap;cursor:pointer;vertical-align:middle}
+.spectab .num{text-align:right;font-variant-numeric:tabular-nums}
+.spectab td.name{white-space:normal} .spectab .fill{padding:0}
+.spectab tbody tr:hover td{background:#f1f5f2}
+.spectab tbody tr.sel td{background:#f7e0dc}
+.spectab .dim{color:#9aaaa5}
+.tablemsg{color:#7d918b;text-align:center;margin:40px 0} .tablemsg:empty{display:none}

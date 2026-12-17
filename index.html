@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correlators of the 3d Ising CFT</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css"><script defer src="assets/katex/katex.min.js"></script><script defer src="assets/katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}]})"></script>
+</head><body data-site-page="index">
+<nav class="top"><a class="brand" href="index.html" data-nav="index">3d Ising four-point functions</a>
+<span class="links"><a href="index.html" data-nav="index">About the correlators</a><a href="plot.html" data-nav="plot">Correlator plots</a><a href="spectrum.html" data-nav="spectrum">Spectrum explorer</a></span></nav>
+<main class="prose">
+<h1>Correlators of the 3d Ising CFT</h1>
+<p class="lede">Four-point functions of the spin field $\sigma$, the energy operator $\epsilon$ and the stress tensor $T$ of the
+critical 3d Ising model, computed from a numerical-bootstrap solution of the mixed $\sigma$, $\epsilon$, $T$ system
+[<a class="cite" href="#ref-new">1</a>, <a class="cite" href="#ref-chang">2</a>], using the data from [<a class="cite" href="#ref-new">1</a>].</p>
+<p><a href="plot.html"><b>Open the correlator plots →</b></a></p>
+<p>We also provide an interactive interface that allows one to explore the extremal spectrum data of [<a class="cite" href="#ref-new">1</a>].</p>
+<p><a href="spectrum.html"><b>Open the spectrum explorer →</b></a></p>
+
+<h2 id="what">What is plotted</h2>
+<p>We use the conformal frame of <a href="https://gitlab.com/bootstrapcollaboration/blocks_3d"><code>blocks_3d</code></a>
+[<a class="cite" href="#ref-blocks3d">3</a>, <a class="cite" href="#ref-ksd">4</a>]. In coordinates $(x^0, x^1, x^2)$ with
+signature $(-,+,+)$, the four operators are placed at</p>
+$$x_1 = (0,0,0),\qquad x_2 = \big(\tfrac{\bar z - z}{2}, \tfrac{\bar z + z}{2}, 0\big),\qquad x_3 = (0,1,0),\qquad x_4 = (0, L, 0),$$
+<p>and for scalars we plot</p>
+$$G(z) = \lim_{L\to\infty} L^{2\Delta_4} \langle O_1(x_1)\, O_2(x_2)\, O_3(x_3)\, O_4(x_4) \rangle.$$
+<p>In Euclidean signature, $t_E = i x^0$ and $\bar z = z^*$, so that $x_2$ lies at $(x^1, t_E) = (\mathrm{Re}\, z, \mathrm{Im}\, z)$
+in the plane of the four points, and $x^2$ is the normal to this plane. A correlator is named by its operators in this order:
+$\langle \epsilon T \epsilon\epsilon \rangle$ has $O_2 = T$. The plot page draws $G/N$, with $N$ defined below, and for complex
+$G$ its real part, imaginary part or modulus. All nonvanishing correlators (those with an even number of $\sigma$'s) are
+available, in every ordering:</p>
+<p class="links"><a href="plot.html#o=σσσσ&amp;q=2,2,2,2">$\langle\sigma\sigma\sigma\sigma\rangle$</a>
+<a href="plot.html#o=εεεε&amp;q=2,2,2,2">$\langle\epsilon\epsilon\epsilon\epsilon\rangle$</a>
+<a href="plot.html#o=σσεε&amp;q=2,2,2,2">$\langle\sigma\sigma\epsilon\epsilon\rangle$</a>
+<a href="plot.html#o=εTεε&amp;q=2,2,2,2">$\langle\epsilon T\epsilon\epsilon\rangle$</a>
+<a href="plot.html#o=εTσσ&amp;q=2,2,2,2">$\langle\epsilon T\sigma\sigma\rangle$</a>
+<a href="plot.html#o=TTεε&amp;q=2,2,2,2">$\langle TT\epsilon\epsilon\rangle$</a>
+<a href="plot.html#o=TTσσ&amp;q=2,2,2,2">$\langle TT\sigma\sigma\rangle$</a>
+<a href="plot.html#o=TTTε&amp;q=2,2,2,2">$\langle TTT\epsilon\rangle$</a>
+<a href="plot.html#o=TTTT&amp;q=2,2,2,2">$\langle TTTT\rangle$</a></p>
+
+<h3>Stress-tensor components</h3>
+<p>An operator of spin $j$ is contracted with a real two-component spinor $s$,
+$O(x, s) = O^{\alpha_1\cdots\alpha_{2j}}(x)\, s_{\alpha_1}\cdots s_{\alpha_{2j}}$. For the stress tensor,
+$T(x, s) = T_{\mu\nu}(x)\, z^\mu z^\nu$ with the null polarization vector (not to be confused with the cross-ratio $z$)</p>
+$$z^\mu(s) = -\tfrac{1}{\sqrt2}\, s\gamma^\mu s = \tfrac{1}{\sqrt2}\left(s_1^2 + s_2^2,\; s_1^2 - s_2^2,\; -2 s_1 s_2\right),$$
+<p>in the conventions of [<a class="cite" href="#ref-blocks3d">3</a>] and of the ancillary file <code>structures_3d.m</code>
+of [<a class="cite" href="#ref-chang">2</a>]. The components $T_q$, $q = -2, \dots, 2$, are the coefficients of its expansion
+in $s$, $T(x, s) = \sum_q (s_1)^{2+q} (s_2)^{2-q}\, T_q(x)$. With $z_\pm = (1, \pm1, 0)/\sqrt2$ and the normal $x^2$,</p>
+$$T_{\pm2} = z_\pm^\mu z_\pm^\nu T_{\mu\nu},\qquad T_{\pm1} = -2\sqrt2\, z_\pm^\mu T_{\mu 2},\qquad T_0 = 3\, T_{22}.$$
+<p>In Euclidean signature $z_+ = (\hat x^1 + i\,\hat t_E)/\sqrt2$ lies in the plane of the points, and $q$ is the spin about the
+normal. The plotted functions are the correlators of these components,</p>
+$$G[q_1,q_2,q_3,q_4](z) = \lim_{L\to\infty} L^{2\Delta_4}\langle O_{1,q_1}(x_1)\, O_{2,q_2}(x_2)\, O_{3,q_3}(x_3)\, O_{4,q_4}(x_4) \rangle,$$
+<p>with $q = 0$ for a scalar, and the labels list only the stress tensors' $q$'s ($G[q_1, q_2]$ for
+$\langle TT\epsilon\epsilon\rangle$). Equivalently, $G[q_1,\dots,q_4]$ are the coefficients of the $q$-basis
+[<a class="cite" href="#ref-ksd">4</a>], the functions $g_{[q_1q_2q_3q_4]}(z,\bar z)$ of [<a class="cite" href="#ref-blocks3d">3</a>,
+<a class="cite" href="#ref-ksd">4</a>] in Euclidean signature. On the Euclidean section $G[-q_1,\dots,-q_4] = G[q_1,\dots,q_4]^*$. The reflection
+$x^2 \to -x^2$ fixes the four points and multiplies $G[q_1,\dots,q_4]$ by $(-1)^{\sum_i (j_i - q_i)}$; all our correlators are
+even under it, so components with odd $\sum_i q_i$ vanish.</p>
+
+<h3>Normalization of the operators</h3>
+<p>All operators have unit two-point functions, $\langle\sigma(x)\sigma(0)\rangle = |x|^{-2\Delta_\sigma}$,
+$\langle\epsilon(x)\epsilon(0)\rangle = |x|^{-2\Delta_\epsilon}$ and</p>
+$$\langle T(x_1, z_1)\, T(x_2, z_2)\rangle = \frac{(z_1\cdot I(x_{12})\cdot z_2)^2}{x_{12}^6}, \qquad I_{\mu\nu}(x) = \eta_{\mu\nu} - \frac{2x_\mu x_\nu}{x^2},$$
+<p>as in [<a class="cite" href="#ref-blocks3d">3</a>]. Our $T$ is the $\hat T$ of [<a class="cite" href="#ref-chang">2</a>],</p>
+$$T = C_T^{-1/2}\, T^{\text{canonical}},$$
+<p>where $T^{\text{canonical}}$ is normalized by the Ward identity and $C_T$ is the coefficient of its two-point function as
+defined by Osborn and Petkou [<a class="cite" href="#ref-op">5</a>]. A free real scalar has $C_T^{\text{free}} = 3/(32\pi^2)$,
+and the 3d Ising model has $C_T/C_T^{\text{free}} = 0.9465386759(56)$ [<a class="cite" href="#ref-new">1</a>].</p>
+
+<h3>The normalization $N$</h3>
+<p>Where two operators meet, $G$ follows a power law set by the lightest operator exchanged in that channel, of dimension
+$\Delta_s$, $\Delta_t$ or $\Delta_u$ ($0$ for the identity):</p>
+$$G \sim |z|^{p_s} \;\; (z\to 0), \qquad G \sim |1-z|^{p_t} \;\; (z \to 1), \qquad G \sim |z|^{p_u} \;\; (z\to\infty),$$
+$$p_s = \Delta_s - \Delta_1 - \Delta_2, \qquad p_t = \Delta_t - \Delta_2 - \Delta_3, \qquad p_u = \Delta_4 - \Delta_2 - \Delta_u.$$
+<p>We divide by the positive function with the same power laws,</p>
+$$N(z) = |z|^{p_s} + |1-z|^{p_t} + \Big[\tfrac12\big(1 + |z|^2 + |1-z|^2\big)\Big]^{p_u/2},$$
+<p>where the bracket in the last term is $1$ at $z = 0, 1$ and grows as $|z|^2$ at infinity. Then $G/N$ is finite and nonzero everywhere, and of order
+one, except where the products $\langle TT\rangle\langle TT\rangle$ dominate $\langle TTTT\rangle$: a pair of stress tensors
+contributes with modulus $1$, $4$ or $6$ at helicity $\pm2$, $\pm1$ or $0$, so that $G[2,2,2,2]/N \to 1$ at infinity while
+$|G[0,0,0,0]/N| \to 36$ at each collision. The plot page shows $N$ for the correlator on screen. For
+$\langle\sigma\sigma\sigma\sigma\rangle$, $N$ is the mean-field correlator, and $G/N$ is the ratio plotted in
+[<a class="cite" href="#ref-rsz">6</a>].</p>
+
+<h3>Compactified plane</h3>
+<p>The compactified view draws the whole $z$ plane in a disk of radius 2,
+$\zeta = \tfrac12 + (z - \tfrac12)\cdot 2/(2 + |z - \tfrac12|)$. Its rim is $z = \infty$, and $z = 0, 1$ sit at
+$\zeta = 0.1, 0.9$.</p>
+
+<h2 id="how">How the surfaces were computed</h2>
+<p><b>Spectrum.</b> Crossing symmetry and unitarity of the mixed $\sigma$, $\epsilon$, $T$ correlators, imposed through
+derivatives of the crossing equations up to order $n_{\max} = 26$, confine $\Delta_\sigma$, $\Delta_\epsilon$ and the
+external OPE coefficients to a small island [<a class="cite" href="#ref-new">1</a>, <a class="cite" href="#ref-chang">2</a>].
+The spectra of [<a class="cite" href="#ref-new">1</a>] are computed at points $(\Delta_\sigma, \Delta_\epsilon)$ of the
+island by maximizing or minimizing $C_T$, which puts them on the boundary of the allowed region. At such a boundary
+point the linear functional that proves the bound, the extremal functional, is unique. Its zeros give the dimensions and
+spins of the operators of the solution, and the crossing equations restricted to these operators fix their OPE
+coefficients [<a class="cite" href="#ref-efm">7</a>]: the extremal spectrum. The surfaces use one of the extremal spectra
+at $n_{\max} = 26$ with the conservative gap assumptions of [<a class="cite" href="#ref-new">1</a>], called solution A.</p>
+<p><b>Blocks.</b> Each exchanged operator contributes its conformal block, expanded in the radial coordinate $r$
+[<a class="cite" href="#ref-hr">8</a>] to order $r^{24}$ for the scalar correlators and $r^{20}$ for those with stress
+tensors: scalar blocks from their recursion relations, blocks with stress tensors from
+<a href="https://gitlab.com/bootstrapcollaboration/blocks_3d"><code>blocks_3d</code></a> [<a class="cite" href="#ref-blocks3d">3</a>].
+The scalar correlators include every operator of solution A, those with one stress tensor its operators with
+$\Delta &lt; 20$, and those with two or more its operators with $\Delta &lt; 24$.</p>
+<p><b>Channels.</b> At each $z$ the sum is done in the OPE channel that converges fastest: $z \to 0$ ($s$), $z \to 1$
+($t$) or $z \to \infty$ ($u$). This divides the plane into three regions, one for each channel. The regions are separated
+by three curves, the line $\mathrm{Re}\, z = \tfrac12$ and the arcs $|z| = 1$ and $|1-z| = 1$, which meet at
+$z = e^{\pm i\pi/3}$. We call them the boundary curves below. At $z = 0$, $1$ and $\infty$ the surface takes its exact limit.</p>
+<p><b>Orderings.</b> The swaps of the points in pairs, $(12)(34)$, $(13)(24)$ and $(14)(23)$, are conformal maps that keep $z$.
+The site stores each correlator in one ordering per class of such swaps (for example $\langle\sigma\sigma\epsilon\epsilon\rangle$,
+$\langle\sigma\epsilon\sigma\epsilon\rangle$ and $\langle\sigma\epsilon\epsilon\sigma\rangle$, each computed in its own
+channels) and obtains the other orderings from them, with the map's factors: powers of $|z|$ and $|1-z|$, and helicity phases
+for stress tensors.</p>
+
+<h2 id="accuracy">How accurate the surfaces are</h2>
+<p>On a boundary curve, the two channels on either side of it give two expansions of the same function, so their difference measures the error of the
+truncated sums. The table gives the largest difference</p>
+$$\max_{q}\, \frac{\big|G_A[q](z) - G_B[q](z)\big|}{N(z)}$$
+<p>between the two channels $A$ and $B$ that meet there, over every component $q$ of the correlator shown on the plot page:
+on the boundary curves and at the points $0.03$ off them on either side, and along the middle halves of the boundary curves.</p>
+<table class="accuracy"><tr><th>Correlator</th><th>On the boundary curves and within 0.03 of them</th><th>Middle halves of the boundary curves</th></tr><tr><td>$\langle\sigma\sigma\sigma\sigma\rangle$</td><td>$6.9\times 10^{-11}$</td><td>$6.9\times 10^{-11}$</td></tr><tr><td>$\langle\epsilon\epsilon\epsilon\epsilon\rangle$</td><td>$6.5\times 10^{-9}$</td><td>$6.5\times 10^{-9}$</td></tr><tr><td>$\langle\sigma\sigma\epsilon\epsilon\rangle$<span class='plain'>, all orderings</span></td><td>$7.5\times 10^{-9}$</td><td>$5.4\times 10^{-9}$</td></tr><tr><td>$\langle\epsilon T\epsilon\epsilon\rangle$</td><td>$1.1\times 10^{-7}$</td><td>$1.5\times 10^{-9}$</td></tr><tr><td>$\langle\epsilon T\sigma\sigma\rangle$<span class='plain'>, all orderings</span></td><td>$2.2\times 10^{-6}$</td><td>$5.7\times 10^{-9}$</td></tr><tr><td>$\langle TT\epsilon\epsilon\rangle$<span class='plain'>, all orderings</span></td><td>$9.8\times 10^{-7}$</td><td>$1.2\times 10^{-8}$</td></tr><tr><td>$\langle TT\sigma\sigma\rangle$<span class='plain'>, all orderings</span></td><td>$2.6\times 10^{-7}$</td><td>$2.2\times 10^{-10}$</td></tr><tr><td>$\langle TTT\epsilon\rangle$</td><td>$2.1\times 10^{-4}$</td><td>$4.9\times 10^{-8}$</td></tr><tr><td>$\langle TTTT\rangle$</td><td>$3.7\times 10^{-4}$</td><td>$2.0\times 10^{-6}$</td></tr></table>
+<p>For the correlators with stress tensors the largest differences are at $z = e^{\pm i\pi/3}$, where all three
+channels converge slowest; along the middle halves of the boundary curves they are 76 ($\langle\epsilon T\epsilon\epsilon\rangle$) to 4300 ($\langle TTT\epsilon\rangle$) times smaller. For the scalar
+correlators they are below $10^{-8}$ everywhere. For $\langle\sigma\sigma\sigma\sigma\rangle$ and
+$\langle\epsilon\epsilon\epsilon\epsilon\rangle$ the two channels are mirror images of each other on every boundary curve, so there
+they agree exactly, and the numbers come from the points off the curves.</p>
+<p>The surfaces are those of solution A. Computed from other extremal spectra of
+[<a class="cite" href="#ref-new">1</a>] (also at $n_{\max} = 26$), they change by at most $2.4\times10^{-4}$ in units of $N$, in $\langle TTTT\rangle$ next to
+$z = e^{\pm i\pi/3}$; farther than $0.25$ from these two points, and in every other correlator everywhere, by at most
+$1\times10^{-5}$. These spreads rest on 49 solutions (solution A included) for the scalar correlators and
+$\langle\epsilon T\epsilon\epsilon\rangle$, 21 for $\langle\epsilon T\sigma\sigma\rangle$, 6 for $\langle TT\epsilon\epsilon\rangle$
+and $\langle TT\sigma\sigma\rangle$, 3 for $\langle TTT\epsilon\rangle$ and 2 for $\langle TTTT\rangle$, so for the
+correlators with three or four stress tensors they are only indicative.</p>
+
+<h2 id="data">Data</h2>
+<p>The extremal spectrum data of [<a class="cite" href="#ref-new">1</a>] are available on Zenodo
+[<a class="cite" href="#ref-zenodo">9</a>].</p>
+<h2 id="references">References</h2>
+<ol class="refs"></ol>
+<p class="note">Built 2026-12-16 12:34 PST from 62 surfaces.</p>
+</main>
+
+<script src="assets/site.js"></script>
+</body></html>
