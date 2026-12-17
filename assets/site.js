@@ -63,7 +63,7 @@ window.SITE = (() => {
     ['rsz', `S. Rychkov, D. Simmons-Duffin and B. Zan, <i>Non-gaussianity of the critical 3d Ising model</i>, <a href="https://doi.org/10.21468/SciPostPhys.2.1.001"><i>SciPost Phys.</i> <b>2</b> (2017) 001</a>, [<a href="https://arxiv.org/abs/1612.02436"><code>1612.02436</code></a>].`],
     ['efm', `S. El-Showk and M.F. Paulos, <i>Bootstrapping Conformal Field Theories with the Extremal Functional Method</i>, <a href="https://doi.org/10.1103/PhysRevLett.111.241601"><i>Phys. Rev. Lett.</i> <b>111</b> (2013) 241601</a>, [<a href="https://arxiv.org/abs/1211.2810"><code>1211.2810</code></a>].`],
     ['hr', `M. Hogervorst and S. Rychkov, <i>Radial Coordinates for Conformal Blocks</i>, <a href="https://doi.org/10.1103/PhysRevD.87.106004"><i>Phys. Rev. D</i> <b>87</b> (2013) 106004</a>, [<a href="https://arxiv.org/abs/1303.1111"><code>1303.1111</code></a>].`],
-    ['zenodo', `[Authors], <i>[Dataset title]</i>, Zenodo (2026), <a href="https://zenodo.org/">doi:10.5281/zenodo.[to be added]</a>.`],
+    ['zenodo', `C.-H. Chang, V. Dommes, R. Erramilli, P. Kravchuk, M. Mitchell, D. Poland and D. Simmons-Duffin, <i>Extremal spectra of 3d Ising CFT from the Sigma-Epsilon-T system</i>, Zenodo (2026), <a href="https://doi.org/10.5281/zenodo.25297979">doi:10.5281/zenodo.25297979</a>.`],
   ];
   const refNum = Object.fromEntries(REFS.map(([k], i) => [k, i + 1]));
   const refKey = a => (a.getAttribute('href').match(/#ref-([\w-]+)$/) || [])[1];
