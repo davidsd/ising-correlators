@@ -15,7 +15,7 @@ n<sub>max</sub> = 26 (Λ = 51). The site accompanies the paper
 
 Please cite it if you use the site or its data. It continues C.-H. Chang, V. Dommes, R.S. Erramilli,
 A. Homrich, P. Kravchuk, A. Liu et al., *Bootstrapping the 3d Ising stress tensor*,
-[JHEP 03 (2025) 136](https://doi.org/10.1007/JHEP03(2025)136), arXiv:2411.15300.
+[JHEP 03 (2025) 136](https://doi.org/10.1007/JHEP03(2025)136), [arXiv:2411.15300](https://arxiv.org/abs/2411.15300).
 
 ## Viewing the site
 
