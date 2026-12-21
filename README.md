@@ -11,7 +11,7 @@ The correlators are computed from a numerical-bootstrap solution of the mixed σ
 n<sub>max</sub> = 26 (Λ = 51). The site accompanies the paper
 
 > C.-H. Chang, V. Dommes, R.S. Erramilli, P. Kravchuk, M.S. Mitchell, D. Poland and D. Simmons-Duffin,
-> *Spectra and Correlators in the 3d Ising CFT*, in preparation.
+> *Spectra and Correlators in the 3d Ising CFT*, [arXiv:2612.29505](https://arxiv.org/abs/2612.29505).
 
 Please cite it if you use the site or its data. It continues C.-H. Chang, V. Dommes, R.S. Erramilli,
 A. Homrich, P. Kravchuk, A. Liu et al., *Bootstrapping the 3d Ising stress tensor*,

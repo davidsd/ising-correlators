@@ -55,7 +55,7 @@ window.SITE = (() => {
   // The references, shared by the pages: the landing page lists them (ol.refs), every page cites them as
   // [<a class="cite" href="index.html#ref-KEY">n</a>]; numbers follow this list, and hovering shows the reference.
   const REFS = [
-    ['new', `C.-H. Chang, V. Dommes, R.S. Erramilli, P. Kravchuk, M.S. Mitchell, D. Poland and D. Simmons-Duffin, <i>Spectra and Correlators in the 3d Ising CFT</i>, in preparation.`],
+    ['new', `C.-H. Chang, V. Dommes, R.S. Erramilli, P. Kravchuk, M.S. Mitchell, D. Poland and D. Simmons-Duffin, <i>Spectra and Correlators in the 3d Ising CFT</i>, [<a href="https://arxiv.org/abs/2612.29505"><code>2612.29505</code></a>].`],
     ['chang', `C.-H. Chang, V. Dommes, R.S. Erramilli, A. Homrich, P. Kravchuk, A. Liu et al., <i>Bootstrapping the 3d Ising stress tensor</i>, <a href="https://doi.org/10.1007/JHEP03(2025)136"><i>JHEP</i> <b>03</b> (2025) 136</a>, [<a href="https://arxiv.org/abs/2411.15300"><code>2411.15300</code></a>].`],
     ['blocks3d', `R.S. Erramilli, L.V. Iliesiu, P. Kravchuk, W. Landry, D. Poland and D. Simmons-Duffin, <i>blocks_3d: software for general 3d conformal blocks</i>, <a href="https://doi.org/10.1007/JHEP11(2021)006"><i>JHEP</i> <b>11</b> (2021) 006</a>, [<a href="https://arxiv.org/abs/2011.01959"><code>2011.01959</code></a>].`],
     ['ksd', `P. Kravchuk and D. Simmons-Duffin, <i>Counting Conformal Correlators</i>, <a href="https://doi.org/10.1007/JHEP02(2018)096"><i>JHEP</i> <b>02</b> (2018) 096</a>, [<a href="https://arxiv.org/abs/1612.08987"><code>1612.08987</code></a>].`],
